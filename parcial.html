@@ -6,8 +6,8 @@
 const partial = new URLSearchParams(location.search).get('parcial') || '1';
 const settings = {
  '1': {title:'Parcial 1', description:'Exámenes anteriores, entrenamientos por temas y simulacro.', ids:['parcial1','tema1','tema2','tema3','simulacro']},
- '2': {title:'Parcial 2', description:'Temas 4, 5, 6, 7 y 8 · Estamos preparando los test.', ids:['parcial2','tema4','tema5','tema6','tema7','tema8','simulacro2']},
- '3': {title:'Parcial 3', description:'Apartado reservado para el próximo parcial.', ids:[]}
+ '2': {title:'Parcial 2', description:'Temas 4, 5, 6, 7 y 8 · Exámenes, entrenamientos y simulacro.', ids:['parcial2','tema4','tema5','tema6','tema7','tema8','simulacro2']},
+ '3': {title:'Parcial 3', description:'Temas 9, 10 y 11 · En preparación.', ids:[]}
 };
 const config = settings[partial];
 if (!config) { location.replace('index.html'); } else {
@@ -27,8 +27,8 @@ if (!config) { location.replace('index.html'); } else {
  });
  if (!blocks.length || blocks.every(b=>!b.tests.length)) {
    const empty=document.createElement('div');empty.className='tema-card empty-state';
-   const h=document.createElement('h2');h.textContent=partial==='3'?'Próximamente':'Preparando los test';
-   const t=document.createElement('p');t.textContent=partial==='3'?'Este apartado ya está reservado. Lo activaremos cuando llegue el tercer parcial.':'La estructura está lista para añadir los exámenes y los entrenamientos de los temas 4 a 8.';
+   const h=document.createElement('h2');h.textContent=partial==='3'?'En preparación':'Preparando los test';
+   const t=document.createElement('p');t.textContent=partial==='3'?'Estamos preparando los exámenes y los entrenamientos de los temas 9, 10 y 11.':'La estructura está lista para añadir los exámenes y los entrenamientos de los temas 4 a 8.';
    empty.append(h,t);menu.appendChild(empty);
  }
 }
