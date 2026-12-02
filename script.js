@@ -16,6 +16,27 @@ if (!tema || !test) {
 let basePreguntas = [];
 
 function elegirPreguntas() {
+  if (test.tipo === "simulacro-parcial3") {
+    const seleccion = [];
+    const usados = new Set();
+    for (const { id, porApartado } of test.reparto) {
+      const bloque = bancoPreguntas.find(t => t.id === id);
+      if (!bloque) throw new Error("No se encuentra el banco " + id);
+      for (const apartado of bloque.tests) {
+        const disponibles = shuffleArray(apartado.preguntas || []);
+        let tomadas = 0;
+        for (const pregunta of disponibles) {
+          if (usados.has(pregunta.question)) continue;
+          usados.add(pregunta.question);
+          seleccion.push(pregunta);
+          if (++tomadas === porApartado) break;
+        }
+        if (tomadas !== porApartado) throw new Error("No hay suficientes preguntas en " + apartado.id);
+      }
+    }
+    if (seleccion.length !== test.cantidad) throw new Error("Reparto de simulacro incorrecto");
+    return shuffleArray(seleccion);
+  }
   if (test.tipo === "simulacro-parcial1") {
     // Reparto equilibrado según la extensión de los tres temas.
     const reparto = [{ id: "tema1", cantidad: 10 }, { id: "tema2", cantidad: 15 }, { id: "tema3", cantidad: 15 }];
