@@ -3,13 +3,17 @@
 <a class="back-link" href="index.html">← Elegir otro parcial</a><header class="header"><span class="eyebrow">REDES II</span><h1 id="partialTitle">Parcial</h1><p id="partialDescription"></p></header><section id="menu" class="menu"></section></main>
 <script src="data/parcial1/parcial1.js"></script><script src="data/parcial1/tema1.js"></script><script src="data/parcial1/tema2.js"></script><script src="data/parcial1/tema3.js"></script><script src="data/parcial1/simulacro.js"></script><script src="data/parcial2/examenes/examen2025.js"></script><script src="data/parcial2/examenes/examenAntiguoA.js"></script><script src="data/parcial2/examenes/examenAntiguoB.js"></script><script src="data/parcial2/parcial2.js"></script><script src="data/parcial2/temas/tema4.js"></script><script src="data/parcial2/temas/tema5.js"></script><script src="data/parcial2/temas/tema6.js"></script><script src="data/parcial2/temas/tema7.js"></script><script src="data/parcial2/temas/tema8.js"></script><script src="data/parcial2/simulacro2.js"></script><script src="data/parcial3/examenes/examen2025.js"></script>
 <script src="data/parcial3/examenes/examenesAntiguos.js"></script>
+<script src="data/parcial3/temas/tema9.js"></script>
+<script src="data/parcial3/temas/tema10.js"></script>
+<script src="data/parcial3/temas/tema11.js"></script>
+<script src="data/parcial3/simulacro3.js"></script>
 <script src="preguntas.js"></script>
 <script>
 const partial = new URLSearchParams(location.search).get('parcial') || '1';
 const settings = {
  '1': {title:'Parcial 1', description:'Exámenes anteriores, entrenamientos por temas y simulacro.', ids:['parcial1','tema1','tema2','tema3','simulacro']},
  '2': {title:'Parcial 2', description:'Temas 4, 5, 6, 7 y 8 · Exámenes, entrenamientos y simulacro.', ids:['parcial2','tema4','tema5','tema6','tema7','tema8','simulacro2']},
- '3': {title:'Parcial 3', description:'Temas 9, 10 y 11 · En preparación.', ids:['parcial3-examen2025','parcial3-antiguos']}
+ '3': {title:'Parcial 3', description:'Temas 9, 10 y 11 · En preparación.', ids:['parcial3-examen2025','parcial3-antiguos','tema9','tema10','tema11','simulacro3']}
 };
 const config = settings[partial];
 if (!config) { location.replace('index.html'); } else {
